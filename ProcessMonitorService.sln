@@ -1,0 +1,31 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.13.35913.81 d17.13
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ProcessMonitorService", "WindowsService1\ProcessMonitorService.csproj", "{ECFEF537-7104-49D9-9236-2E04065320FD}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ProcessMonitorConfig", "ProcessMonitorConfig\ProcessMonitorConfig.csproj", "{B56DC39A-3635-4F2B-929D-6DE603D594F8}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{ECFEF537-7104-49D9-9236-2E04065320FD}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{ECFEF537-7104-49D9-9236-2E04065320FD}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{ECFEF537-7104-49D9-9236-2E04065320FD}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{ECFEF537-7104-49D9-9236-2E04065320FD}.Release|Any CPU.Build.0 = Release|Any CPU
+		{B56DC39A-3635-4F2B-929D-6DE603D594F8}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{B56DC39A-3635-4F2B-929D-6DE603D594F8}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{B56DC39A-3635-4F2B-929D-6DE603D594F8}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{B56DC39A-3635-4F2B-929D-6DE603D594F8}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {0EC0A013-95F6-4D45-A5BF-B54EE1A5C76D}
+	EndGlobalSection
+EndGlobal

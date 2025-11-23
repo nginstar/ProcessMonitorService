@@ -15,7 +15,7 @@ namespace ProcessMonitorService
         // 配置相关
         private MonitorSettings _settings;
         private readonly string _settingsFilePath;
-
+        private string _settingsHash;
         // 邮件发送器
         private readonly EmailSender _emailSender;
 
@@ -50,8 +50,14 @@ namespace ProcessMonitorService
                 if (File.Exists(_settingsFilePath))
                 {
                     string json = File.ReadAllText(_settingsFilePath);
-                    _settings = JsonConvert.DeserializeObject<MonitorSettings>(json);
-                    EventLog.WriteEntry("ProcessMonitorService", "配置文件加载成功", EventLogEntryType.Information);
+                    string _settingsHashTemp = ComputeHash(json);
+                     _settings = JsonConvert.DeserializeObject<MonitorSettings>(json);
+                    if(_settingsHash!= _settingsHashTemp)
+                    {
+                        _settingsHash = _settingsHashTemp;
+                        EventLog.WriteEntry("ProcessMonitorService", "检测到配置变更，配置文件重载成功", EventLogEntryType.Information);
+                    }
+                    //EventLog.WriteEntry("ProcessMonitorService", "配置文件加载成功", EventLogEntryType.Information);
                 }
                 else
                 {
@@ -75,6 +81,26 @@ namespace ProcessMonitorService
             {
                 EventLog.WriteEntry("ProcessMonitorService", $"加载配置失败: {ex.Message}", EventLogEntryType.Error);
                 _settings = new MonitorSettings();
+            }
+        }
+
+        /// <summary>
+        /// 计算字符串的哈希值（用于检测配置变更）
+        /// </summary>
+        /// <param name="json">输入的JSON字符串</param>
+        /// <returns>返回计算后的哈希值</returns>
+        private string ComputeHash(string json)
+        {
+            if (string.IsNullOrEmpty(json))
+            {
+                throw new ArgumentNullException(nameof(json), "输入的JSON字符串不能为空");
+            }
+
+            using (var sha256 = System.Security.Cryptography.SHA256.Create())
+            {
+                byte[] bytes = System.Text.Encoding.UTF8.GetBytes(json);
+                byte[] hash = sha256.ComputeHash(bytes);
+                return Convert.ToBase64String(hash);
             }
         }
 
